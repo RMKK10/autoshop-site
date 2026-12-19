@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Auto Repair | Honest Diagnostics & Service</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f97316;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 6%; border-bottom: 1px solid #334155;
+      position: sticky; top: 0; background: rgba(15, 23, 42, 0.95);
+    }
+    .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.5px; }
+    .logo span { color: var(--accent); }
+    nav a { color: var(--text); text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; }
+    .btn {
+      display: inline-block; background: var(--accent); color: #0f172a;
+      font-weight: 700; padding: 0.75rem 1.3rem; border-radius: 8px;
+      text-decoration: none; border: none; cursor: pointer;
+    }
+    .hero {
+      padding: 4.5rem 6%; max-width: 900px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.15; margin-bottom: 1rem; }
+    .hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 1.8rem; max-width: 620px; }
+    .section { padding: 3rem 6%; }
+    .section h2 { font-size: 1.75rem; margin-bottom: 1.25rem; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card); padding: 1.4rem; border-radius: 12px;
+      border: 1px solid #334155;
+    }
+    .card h3 { margin-bottom: 0.4rem; color: var(--accent); }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    form {
+      display: grid; gap: 0.9rem; max-width: 540px;
+      background: var(--card); padding: 1.5rem; border-radius: 12px;
+    }
+    input, select, textarea {
+      width: 100%; padding: 0.75rem; border-radius: 8px;
+      border: 1px solid #475569; background: var(--bg); color: var(--text);
+    }
+    footer {
+      text-align: center; padding: 2rem 6%; color: var(--muted);
+      border-top: 1px solid #334155; font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">APEX <span>AUTO</span></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#hours">Hours</a>
+      <a href="#quote">Book</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Fast diagnostics and honest repairs—done right the first time.</h1>
+    <p>Brake jobs, oil changes, check-engine scans, and suspension work for domestic and import vehicles.</p>
+    <a class="btn" href="#quote">Request an Estimate</a>
+  </section>
+
+  <section id="services" class="section">
+    <h2>Core Services</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Oil &amp; Filter Service</h3>
+        <p>Full synthetic or blend changes, fluid checks, and tire pressure inspection.</p>
+      </div>
+      <div class="card">
+        <h3>Brakes &amp; Rotors</h3>
+        <p>Pad replacements, rotor resurfacing, caliper service, and brake fluid flushes.</p>
+      </div>
+      <div class="card">
+        <h3>Check-Engine Diagnostics</h3>
+        <p>OBD-II scans, electrical troubleshooting, and clear repair quotes before work starts.</p>
+      </div>
+      <div class="card">
+        <h3>Suspension &amp; Tires</h3>
+        <p>Struts, control arms, rotations, balancing, and alignment checks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hours" class="section">
+    <h2>Location &amp; Hours</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Shop Hours</h3>
+        <p>Mon–Fri: 8:00 AM – 6:00 PM<br />Sat: 9:00 AM – 2:00 PM<br />Sun: Closed</p>
+      </div>
+      <div class="card">
+        <h3>Contact</h3>
+        <p>123 Service Lane, Suite B<br />Phone: (555) 234-5678<br />Walk-ins welcome</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" class="section">
+    <h2>Request a Quote</h2>
+    <form id="quoteForm">
+      <input type="text" placeholder="Your Name" required />
+      <input type="tel" placeholder="Phone Number" required />
+      <input type="text" placeholder="Vehicle (Year, Make, Model)" required />
+      <select required>
+        <option value="">Select Service Needed</option>
+        <option>Oil Change</option>
+        <option>Brakes</option>
+        <option>Check Engine Light</option>
+        <option>Suspension / Alignment</option>
+      </select>
+      <textarea rows="3" placeholder="Describe the noise, warning light, or issue..."></textarea>
+      <button class="btn" type="submit">Send Request</button>
+      <p id="status" style="color: var(--accent); font-size: 0.95rem;"></p>
+    </form>
+  </section>
+
+  <footer>
+    © 2026 Apex Auto Repair • Built with plain HTML/CSS
+  </footer>
+
+  <script>
+    document.getElementById("quoteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("status").textContent =
+        "Request saved locally. Connect Formspree or Netlify Forms to receive messages by email.";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
